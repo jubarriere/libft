@@ -10,6 +10,14 @@
 /*										   */
 /* ************************************************************************** */
 
+/**
+ * @file libft.h
+ * @brief Prototypes of the libft functions and the t_list structure.
+ *
+ * The library has three parts: libc functions, additional functions
+ * and linked lists.
+ */
+
 #ifndef LIBFT_H
 # define LIBFT_H
 # include <stddef.h>
@@ -17,10 +25,13 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+/**
+ * @brief One node of a linked list.
+ */
 typedef struct s_list
 {
-	void			*content;
-	struct s_list	*next;
+	void			*content; /**< Data stored in the node. */
+	struct s_list	*next; /**< Next node, or NULL for the last one. */
 }					t_list;
 
 /* Part 1 - Libc functions */
