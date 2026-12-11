@@ -88,12 +88,16 @@ typedef struct  s_list
 ```
 libft/
 |__ Makefile
+|__ Doxyfile
 |__ libft.h
-|__ ft_isalpha.c
-|__ ft_isdigit.c
-|__ ...
+|__ srcs/
+|   |__ ft_isalpha.c
+|   |__ ft_isdigit.c
+|   |__ ...
 |__ README.md
 ```
+
+`libft.h` stays at the root of the folder, so that the library can be used with [libft-tester](https://github.com/jubarriere/libft-tester).
 ## Instructions
 
 ### Requirements
@@ -169,9 +173,55 @@ cd libft-tester
 make
 ```
 
+## Documentation
+
+The documentation is online: [jubarriere.github.io/libft](https://jubarriere.github.io/libft/). The code is commented with [Doxygen](https://www.doxygen.nl/), so you can generate an HTML documentation of every function.
+
+### Requirements
+
+You need Doxygen installed. Check with:
+
+```bash
+doxygen --version
+```
+
+If it's missing:
+
+- **macOS**: `brew install doxygen`
+- **Fedora**: `sudo dnf install doxygen`
+- **Ubuntu / Debian**: `sudo apt install doxygen`
+- **No sudo (e.g. 42 computers)**: download the Linux binary from [doxygen.nl/download.html](https://www.doxygen.nl/download.html), extract it in your home folder and run it from there.
+
+### Generate the docs
+
+From the `libft` folder:
+
+```bash
+doxygen Doxyfile
+xdg-open docs/html/index.html   # open docs/html/index.html on macOS
+```
+
+The settings are in `Doxyfile`, and the generated files go in `docs/` (ignored by git).
+
+### Comment style
+
+Each file starts with a short block that describes its role, and each function has a block like this one above it:
+
+```c
+/**
+ * @brief What the function does, in one line.
+ *
+ * @param name What this parameter is for.
+ * @return What the function gives back.
+ */
+```
+
+If you add a new function, copy this block and adapt it.
+
 ## Resources
 - The 42 Libft subject for the expected behavior of each function;
-- All the `man` pages (`man strcpy`, `man memmove`, etc.).
+- All the `man` pages (`man strcpy`, `man memmove`, etc.);
+- [Doxygen](https://www.doxygen.nl/) and its [manual](https://www.doxygen.nl/manual/index.html), for the code documentation.
 
 ### AI usage
 AI was used to explain some concepts (linked lists, memory management), generate test cases and to write this README. The library code was written and understood by me.
