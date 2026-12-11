@@ -154,6 +154,7 @@ int main(void)
 }
 ```
 ```bash
+$ make
 $ cc -Wall -Wextra -Werror main.c -L. -lft -I includes
 $ ./a.out
 one
