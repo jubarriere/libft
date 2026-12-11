@@ -56,14 +56,14 @@ SRCS =	srcs/ft_isalpha.c	\
 	srcs/ft_lstclear.c	\
 	srcs/ft_lstiter.c	\
 	srcs/ft_lstmap.c
-HEADER = libft.h
+HEADER = includes/libft.h
 
 OFILES = $(SRCS:.c=.o)
 
 all : $(NAME)
 
 %.o : %.c $(HEADER)
-	$(CC) $(FLAGS) -I. -c $< -o $@
+	$(CC) $(FLAGS) -I includes -c $< -o $@
 
 $(NAME) : $(OFILES)
 	ar rcs $(NAME) $(OFILES)

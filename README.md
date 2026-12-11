@@ -89,7 +89,8 @@ typedef struct  s_list
 libft/
 |__ Makefile
 |__ Doxyfile
-|__ libft.h
+|__ includes/
+|   |__ libft.h
 |__ srcs/
 |   |__ ft_isalpha.c
 |   |__ ft_isdigit.c
@@ -97,7 +98,6 @@ libft/
 |__ README.md
 ```
 
-`libft.h` stays at the root of the folder, so that the library can be used with [libft-tester](https://github.com/jubarriere/libft-tester).
 ## Instructions
 
 ### Requirements
@@ -112,7 +112,7 @@ cd libft
 ### Compilation
 ```bash
 make    #same as make all
-make all    #compile the .c files into .o files, then build libft.a
+make all    #compile the .c files of srcs/ into .o files, then build libft.a
 make clean  #remove the .o files
 make fclean #remove the .o files and the libft.a
 make re #rebuild everything
@@ -126,7 +126,7 @@ Include the header in your code:
 ```
 Then compile and link the library:
 ```bash
-cc -Wall -Wextra -Werror main.c -L./libft -lft -I./libft -o program_name
+cc -Wall -Wextra -Werror main.c -L./libft -lft -I./libft/includes -o program_name
 ./program_name
 ```
 
@@ -154,7 +154,7 @@ int main(void)
 }
 ```
 ```bash
-$ cc -Wall -Wextra -Werror main.c -L. -lft
+$ cc -Wall -Wextra -Werror main.c -L. -lft -I includes
 $ ./a.out
 one
 two
